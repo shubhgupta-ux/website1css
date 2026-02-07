@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cursor – AI Code Editor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0b0e14;
+      --bg-section: #0f1320;
+      --card: #151a2e;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --primary: #7c7cff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 1200px;
+      margin: 0 auto;
+    }
+
+    .nav {
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #000;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero button {
+      background: var(--primary);
+      color: #000;
+      padding: 14px 28px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .hero-image {
+      margin-top: 64px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .logos {
+      padding: 64px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0.7;
+    }
+
+    .feature {
+      padding: 120px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .feature h2 {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    .cards {
+      padding: 120px 0;
+      background: var(--bg-section);
+    }
+
+    .cards h2 {
+      font-size: 36px;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .testimonials {
+      padding: 120px 0;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .testimonial span {
+      display: block;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .use-cases {
+      padding: 120px 0;
+      background: var(--bg-section);
+    }
+
+    .use-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .use-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .use-card div {
+      padding: 16px;
+    }
+
+    .changelog {
+      padding: 120px 0;
+    }
+
+    .update {
+      display: flex;
+      gap: 32px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .team {
+      padding: 120px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .team h2 {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .final-cta {
+      padding: 120px 0;
+      text-align: center;
+      background: var(--primary);
+      color: #000;
+    }
+
+    .final-cta h2 {
+      font-size: 48px;
+      margin-bottom: 24px;
+    }
+
+    .final-cta button {
+      padding: 14px 28px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+    }
+
+    footer {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer h4 {
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <strong>Cursor</strong>
+      <div class="nav-links">
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">Changelog</a>
+        <a href="#">Blog</a>
+      </div>
+      <a class="nav-cta" href="#">Download</a>
+    </div>
+  </nav>
+
+  <section class="hero container">
+    <h1>The AI code editor</h1>
+    <p>Build software faster with an editor that understands your codebase.</p>
+    <button>Download Cursor</button>
+    <div class="hero-image">
+      <img src="https://cursor.sh/og.png">
+    </div>
+  </section>
+
+  <section class="container logos">
+    <img src="https://logo.clearbit.com/stripe.com">
+    <img src="https://logo.clearbit.com/openai.com">
+    <img src="https://logo.clearbit.com/vercel.com">
+    <img src="https://logo.clearbit.com/shopify.com">
+  </section>
+
+  <section class="container feature">
+    <div>
+      <h2>Understands your code</h2>
+      <p>Cursor reasons across files, functions, and your entire repository.</p>
+    </div>
+    <img src="https://placehold.co/600x400">
+  </section>
+
+  <section class="container feature">
+    <img src="https://placehold.co/600x400">
+    <div>
+      <h2>Edit at the speed of thought</h2>
+      <p>Refactor, generate, and debug without breaking flow.</p>
+    </div>
+  </section>
+
+  <section class="container feature">
+    <div>
+      <h2>Built for real engineers</h2>
+      <p>Keyboard-first, minimal UI, zero distractions.</p>
+    </div>
+    <img src="https://placehold.co/600x400">
+  </section>
+
+  <section class="cards">
+    <div class="container">
+      <h2>Why developers choose Cursor</h2>
+      <div class="card-grid">
+        <div class="card">Full codebase awareness</div>
+        <div class="card">Fast inline edits</div>
+        <div class="card">Git-native workflow</div>
+        <div class="card">Privacy-focused</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials container">
+    <div class="testimonial-grid">
+      <div class="testimonial">“Cursor feels like a superpower.”<span>Senior Engineer</span></div>
+      <div class="testimonial">“I write code twice as fast.”<span>Startup Founder</span></div>
+      <div class="testimonial">“The first AI editor I trust.”<span>Staff Developer</span></div>
+    </div>
+  </section>
+
+  <section class="use-cases">
+    <div class="container use-grid">
+      <div class="use-card"><img src="https://placehold.co/400x200"><div>Large codebases</div></div>
+      <div class="use-card"><img src="https://placehold.co/400x200"><div>Startup velocity</div></div>
+      <div class="use-card"><img src="https://placehold.co/400x200"><div>Refactors</div></div>
+    </div>
+  </section>
+
+  <section class="changelog container">
+    <div class="update"><strong>Jan 2026</strong><span>Improved context understanding</span></div>
+    <div class="update"><strong>Dec 2025</strong><span>Faster inline edits</span></div>
+    <div class="update"><strong>Nov 2025</strong><span>New model support</span></div>
+  </section>
+
+  <section class="team container">
+    <img src="https://placehold.co/600x400">
+    <div>
+      <h2>Built by a small, focused team</h2>
+      <p>Cursor is crafted by engineers who care deeply about developer experience.</p>
+      <a class="nav-cta" href="#">Join Us</a>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <h2>Try Cursor today</h2>
+    <button>Download</button>
+  </section>
+
+  <footer class="container">
+    <div>
+      <h4>Product</h4>
+      Features<br>Pricing<br>Download
+    </div>
+    <div>
+      <h4>Company</h4>
+      About<br>Careers<br>Blog
+    </div>
+    <div>
+      <h4>Legal</h4>
+      Privacy<br>Terms
+    </div>
+    <div>
+      © 2026 Cursor
+    </div>
+  </footer>
+
+</body>
+</html>
